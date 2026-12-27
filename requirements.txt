@@ -1,0 +1,27 @@
+
+fastapi
+uvicorn[standard]
+
+# MCP
+mcp<2
+
+# AI Agent
+langgraph
+openai
+
+# Database
+sqlalchemy
+psycopg[binary]
+alembic
+
+# Validation and Configuration
+pydantic
+pydantic-settings
+python-dotenv
+
+# Authentication
+PyJWT
+
+# Testing
+pytest
+httpx

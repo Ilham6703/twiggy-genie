@@ -1,0 +1,12 @@
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "method": "tools/call",
+  "params": {
+    "name": "add_to_cart",
+    "arguments": {
+      "dish_id": "D0001",
+      "quantity": 1
+    }
+  }
+}
