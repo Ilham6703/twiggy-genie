@@ -1,6 +1,14 @@
+
 import type { AuthResponse, ChatResponse, UserProfile } from "../types";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
+export interface ProfileUpdate {
+  diet: string;
+  allergens: string[];
+  city: string;
+  budget: number;
+}
 
 async function request<T>(
   endpoint: string,
@@ -10,7 +18,16 @@ async function request<T>(
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
-    throw new Error(error.detail || `Request failed: ${response.status}`);
+    const detail = error.detail;
+
+    const message =
+      typeof detail === "string"
+        ? detail
+        : Array.isArray(detail)
+          ? detail.map((item: { msg?: string }) => item.msg || "Invalid input").join(", ")
+          : `Request failed: ${response.status}`;
+
+    throw new Error(message);
   }
 
   return response.json();
@@ -20,7 +37,7 @@ export async function login(email: string, password: string) {
   return request<AuthResponse>("/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ email: email.trim(), password }),
   });
 }
 
@@ -35,13 +52,27 @@ export async function signup(data: {
   return request<AuthResponse>("/api/auth/signup", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
+    body: JSON.stringify({ ...data, email: data.email.trim() }),
   });
 }
 
 export async function getProfile(token: string) {
   return request<UserProfile>("/api/profile", {
     headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
+export async function updateProfile(
+  token: string,
+  data: ProfileUpdate
+) {
+  return request<UserProfile>("/api/profile", {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(data),
   });
 }
 

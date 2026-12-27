@@ -1,8 +1,11 @@
+
 import { useEffect, useState } from "react";
 import Sidebar from "./components/Sidebar";
 import ChatWindow from "./components/ChatWindow";
 import AuthScreen from "./components/AuthScreen";
-import { getProfile, sendMessage } from "./services/api";
+import ProfileModal from "./components/ProfileModal";
+import { getProfile, sendMessage, updateProfile } from "./services/api";
+import type { ProfileUpdate } from "./services/api";
 import type { Message, UserProfile, AuthResponse } from "./types";
 
 export default function App() {
@@ -15,9 +18,13 @@ export default function App() {
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
 
   useEffect(() => {
-    if (!token) return;
+    if (!token) {
+      setCheckingAuth(false);
+      return;
+    }
 
     getProfile(token)
       .then(setUser)
@@ -41,11 +48,19 @@ export default function App() {
     setUser(null);
     setConversationId(null);
     setMessages([]);
+    setShowProfile(false);
   };
 
   const newChat = () => {
     setConversationId(null);
     setMessages([]);
+  };
+
+  const handleProfileSave = async (data: ProfileUpdate) => {
+    if (!token) throw new Error("You are not authenticated.");
+
+    const updatedUser = await updateProfile(token, data);
+    setUser(updatedUser);
   };
 
   const handleSend = async (message: string) => {
@@ -106,6 +121,7 @@ export default function App() {
         user={user}
         onNewChat={newChat}
         onLogout={handleLogout}
+        onOpenProfile={() => setShowProfile(true)}
       />
 
       <ChatWindow
@@ -113,6 +129,14 @@ export default function App() {
         loading={loading}
         onSend={handleSend}
       />
+
+      {showProfile && (
+        <ProfileModal
+          user={user}
+          onClose={() => setShowProfile(false)}
+          onSave={handleProfileSave}
+        />
+      )}
     </div>
   );
 }

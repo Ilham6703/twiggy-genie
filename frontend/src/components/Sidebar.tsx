@@ -1,13 +1,26 @@
-import { MessageSquare, ShoppingBag, User, Plus, LogOut } from "lucide-react";
+
+import {
+  MessageSquare,
+  ShoppingBag,
+  User,
+  Plus,
+  LogOut,
+} from "lucide-react";
 import type { UserProfile } from "../types";
 
 interface Props {
   user: UserProfile;
   onNewChat: () => void;
   onLogout: () => void;
+  onOpenProfile: () => void;
 }
 
-export default function Sidebar({ user, onNewChat, onLogout }: Props) {
+export default function Sidebar({
+  user,
+  onNewChat,
+  onLogout,
+  onOpenProfile,
+}: Props) {
   return (
     <aside className="sidebar">
       <div className="brand">
@@ -33,7 +46,7 @@ export default function Sidebar({ user, onNewChat, onLogout }: Props) {
           <ShoppingBag size={18} /> My Orders
         </button>
 
-        <button className="sidebar-item" disabled>
+        <button className="sidebar-item" onClick={onOpenProfile}>
           <User size={18} /> My Profile
         </button>
       </div>
