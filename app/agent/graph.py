@@ -618,7 +618,7 @@ those changes and create a fresh preview before asking for approval.
 
     # Let the model decide whether a tool is needed.
     # Transaction safeguards above remain deterministic.
-    tool_choice = "none" if force_no_tools else "auto"
+    tool_choice = "auto"
 
     response = client.chat.completions.create(
         model=settings.OPENAI_MODEL,

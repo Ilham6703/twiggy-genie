@@ -1,5 +1,10 @@
 
-import type { AuthResponse, ChatResponse, UserProfile } from "../types";
+import type {
+  AuthResponse,
+  ChatResponse,
+  UserProfile,
+  Order,
+} from "../types";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
@@ -91,5 +96,13 @@ export async function sendMessage(
       message,
       conversation_id: conversationId,
     }),
+  });
+}
+
+export async function getOrders(token: string) {
+  return request<Order[]>("/api/orders", {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
   });
 }

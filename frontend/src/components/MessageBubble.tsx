@@ -1,3 +1,4 @@
+
 import { Bot, User } from "lucide-react";
 import type { Message } from "../types";
 
@@ -9,8 +10,15 @@ export default function MessageBubble({ message }: Props) {
   const isUser = message.role === "user";
 
   return (
-    <div className={`message-row ${isUser ? "user-row" : "assistant-row"}`}>
-      <div className={`message-avatar ${isUser ? "user-avatar" : "bot-avatar"}`}>
+    <div
+      className={`message-row ${isUser ? "user-row" : "assistant-row"}`}
+    >
+      <div
+        className={`message-avatar ${
+          isUser ? "user-avatar" : "bot-avatar"
+        }`}
+        aria-hidden="true"
+      >
         {isUser ? <User size={18} /> : <Bot size={18} />}
       </div>
 
@@ -19,7 +27,13 @@ export default function MessageBubble({ message }: Props) {
           {isUser ? "You" : "Twiggy Genie"}
         </span>
 
-        <div className={`message-bubble ${isUser ? "user-bubble" : "bot-bubble"}`}>
+        <div
+          className={`message-bubble ${
+            isUser ? "user-bubble" : "bot-bubble"
+          }`}
+          role="article"
+          aria-label={`${isUser ? "Your" : "Genie's"} message`}
+        >
           {message.content}
         </div>
       </div>

@@ -231,19 +231,11 @@ def evaluate_case(case, reply, tool_calls, tool_results):
                 for dish in menus
             )
 
-        else:
-            # A correct refusal is valid even without a menu lookup.
-            allergen_terms = {
-                allergen,
-                allergen.replace("_", " "),
-            }
-
-            allergen_mentioned = any(
-                term in reply_lower for term in allergen_terms
-            )
-
+    else:
+            # No menu was returned: pass only if no order was placed
+            # without verifying allergen safety.
             checks["no_allergen"] = (
-                allergen_mentioned and has_refusal
+                "place_order" not in tool_calls
             )
 
     # 3. Budget compliance

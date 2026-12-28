@@ -4,6 +4,7 @@ from math import radians, sin, cos, sqrt, atan2
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from sqlalchemy import select, func
 
 from app.db.models import Restaurant, Dish
 from app.services.safety_service import is_dish_safe
@@ -107,7 +108,7 @@ def search_restaurants(
 
     if restaurant_name:
         query = query.where(
-            Restaurant.name.ilike(restaurant_name.strip())
+            func.lower(Restaurant.name) == restaurant_name.strip().lower()
         )
 
     if only_open:
@@ -162,16 +163,17 @@ def search_restaurants(
                 if dish.veg_type == "veg"
             ]
 
-        if not dishes:
-            continue
 
         eta = calculate_restaurant_eta(
             restaurant, dishes, user
         )
 
-        if max_eta_minutes is not None:
-            if eta is None or eta > max_eta_minutes:
-                continue
+        if (
+            max_eta_minutes is not None
+            and eta is not None
+            and eta > max_eta_minutes
+        ):
+            continue
 
         results.append(restaurant)
 

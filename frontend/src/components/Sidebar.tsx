@@ -13,6 +13,7 @@ interface Props {
   onNewChat: () => void;
   onLogout: () => void;
   onOpenProfile: () => void;
+  onOpenOrders: () => void;
 }
 
 export default function Sidebar({
@@ -20,6 +21,7 @@ export default function Sidebar({
   onNewChat,
   onLogout,
   onOpenProfile,
+  onOpenOrders,
 }: Props) {
   return (
     <aside className="sidebar">
@@ -42,7 +44,7 @@ export default function Sidebar({
           <MessageSquare size={18} /> Genie Chat
         </button>
 
-        <button className="sidebar-item" disabled>
+        <button className="sidebar-item" onClick={onOpenOrders}>
           <ShoppingBag size={18} /> My Orders
         </button>
 
@@ -56,6 +58,7 @@ export default function Sidebar({
           <div className="profile-avatar">
             {user.email.charAt(0).toUpperCase()}
           </div>
+
           <div className="profile-details">
             <strong>{user.email}</strong>
             <span>{user.city} · {user.diet}</span>

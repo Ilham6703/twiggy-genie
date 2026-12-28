@@ -5,6 +5,11 @@ import re
 from decimal import Decimal
 from typing import Literal
 
+
+import logging
+
+logger = logging.getLogger(__name__)
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field, model_validator
 from sqlalchemy.orm import Session
@@ -275,7 +280,8 @@ def create_eval_token(
 
     except Exception:
         db.rollback()
+        logger.exception("Failed to create evaluation user")
         raise HTTPException(
-            500,
-            "Could not create evaluation user"
+            status_code=500,
+            detail="Could not create evaluation user"
         )

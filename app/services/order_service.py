@@ -19,6 +19,7 @@ from app.db.models import (
     Restaurant,
 )
 from app.services.safety_service import is_dish_safe
+from app.db.models import Restaurant
 
 
 # Approximate city-centre coordinates for evaluation users
@@ -487,3 +488,41 @@ def cancel_order(db: Session, user, order_id: str):
         "status": order.status,
         "message": "Order cancelled successfully",
     }
+
+def get_order_history(db: Session, user):
+    """Return order history for the authenticated user only."""
+
+    results = db.execute(
+        select(Order, Restaurant.name)
+        .join(Restaurant, Restaurant.id == Order.restaurant_id)
+        .where(Order.user_id == user.id)
+        .options(selectinload(Order.items))
+        .order_by(Order.created_at.desc())
+    ).all()
+
+    orders = []
+
+    for order, restaurant_name in results:
+        # Keep the displayed status in sync with the existing simulator.
+        advance_order_status(db, order)
+
+        orders.append({
+            "order_id": str(order.id),
+            "restaurant": restaurant_name,
+            "status": order.status,
+            "total_amount": str(order.total_amount),
+            "eta_minutes": order.eta_minutes,
+            "created_at": order.created_at.isoformat(),
+            "items": [
+                {
+                    "dish_name": item.dish_name,
+                    "quantity": item.quantity,
+                    "unit_price": str(item.unit_price),
+                    "subtotal": str(item.unit_price * item.quantity),
+                }
+                for item in order.items
+            ],
+        })
+
+    db.commit()
+    return orders

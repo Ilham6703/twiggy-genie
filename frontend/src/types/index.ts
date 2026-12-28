@@ -24,3 +24,21 @@ export interface ChatResponse {
   reply: string;
   conversation_id: string;
 }
+
+export interface OrderItem {
+  dish_name: string;
+  quantity: number;
+  unit_price: string;
+  subtotal: string;
+}
+
+export interface Order {
+  order_id: string;
+  restaurant: string;
+  status: string;
+  total_amount: string;
+  eta_minutes: number;
+  created_at: string;
+  items: OrderItem[];
+}
+

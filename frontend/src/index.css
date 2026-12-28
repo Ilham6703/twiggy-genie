@@ -801,3 +801,246 @@ button {
     padding: 22px;
   }
 }
+
+
+/* Orders Panel */
+
+.orders-panel {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.orders-header h2 {
+  font-size: 19px;
+}
+
+.orders-header p {
+  font-size: 11px;
+  color: #888;
+  margin-top: 5px;
+}
+
+.orders-header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-card {
+  border: 1px solid #ececf0;
+  border-radius: 12px;
+  padding: 17px;
+}
+
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.order-card-header h3 {
+  font-size: 14px;
+}
+
+.order-card-header > div > span {
+  display: block;
+  font-size: 10px;
+  color: #999;
+  margin-top: 5px;
+}
+
+.order-status {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #fff1ec;
+  color: #ed603c;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-delivered {
+  background: #ecfdf3;
+  color: #16834a;
+}
+
+.status-cancelled {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.status-out_for_delivery {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.order-items {
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  margin-top: 15px;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  color: #555;
+}
+
+.order-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 13px;
+}
+
+.order-card-footer strong {
+  font-size: 14px;
+}
+
+.order-eta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #777;
+  font-size: 11px;
+}
+
+.order-id {
+  margin-top: 12px;
+  color: #aaa;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+.orders-message,
+.orders-empty {
+  text-align: center;
+  padding: 45px 15px;
+  color: #888;
+  font-size: 13px;
+}
+
+.orders-empty svg {
+  color: #f36540;
+  margin-bottom: 13px;
+}
+
+.orders-empty h3 {
+  color: #333;
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.orders-empty p {
+  font-size: 12px;
+}
+
+.orders-error {
+  color: #dc2626;
+}
+
+.orders-error button {
+  display: block;
+  margin: 12px auto 0;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #ff653b;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .orders-panel {
+    padding: 19px;
+  }
+
+  .order-card-header {
+    flex-direction: column;
+  }
+}
+
+
+/* Improved Chat Interaction */
+
+.chat-input-box {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.chat-input-box:focus-within {
+  border-color: #ff997b;
+  box-shadow: 0 0 0 3px rgba(255, 101, 59, 0.08);
+}
+
+.send-button {
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.send-button:not(:disabled):hover {
+  background: #e9532e;
+}
+
+.send-spinner {
+  animation: send-spin 1s linear infinite;
+}
+
+@keyframes send-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.message-bubble {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.assistant-row .message-content {
+  min-width: 0;
+}
+
+.bot-bubble {
+  line-height: 1.8;
+}
+
+.user-bubble {
+  line-height: 1.7;
+}
+
+.typing-indicator {
+  padding-left: 47px;
+}
+
+@media (max-width: 700px) {
+  .typing-indicator {
+    padding-left: 5px;
+  }
+
+  .chat-input-box input {
+    font-size: 16px;
+  }
+}

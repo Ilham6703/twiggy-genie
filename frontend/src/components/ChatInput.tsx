@@ -1,5 +1,6 @@
+
 import { useState } from "react";
-import { Send } from "lucide-react";
+import { Send, LoaderCircle } from "lucide-react";
 
 interface Props {
   onSend: (message: string) => void;
@@ -9,7 +10,9 @@ interface Props {
 export default function ChatInput({ onSend, loading }: Props) {
   const [value, setValue] = useState("");
 
-  const handleSubmit = () => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
     const message = value.trim();
 
     if (!message || loading) return;
@@ -20,28 +23,29 @@ export default function ChatInput({ onSend, loading }: Props) {
 
   return (
     <div className="chat-input-wrapper">
-      <div className="chat-input-box">
+      <form className="chat-input-box" onSubmit={handleSubmit}>
         <input
           value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              handleSubmit();
-            }
-          }}
+          onChange={(event) => setValue(event.target.value)}
           placeholder="Ask Genie what you're craving..."
           disabled={loading}
+          maxLength={4000}
+          aria-label="Message Twiggy Genie"
         />
 
         <button
+          type="submit"
           className="send-button"
-          onClick={handleSubmit}
           disabled={loading || !value.trim()}
+          aria-label="Send message"
         >
-          <Send size={18} />
+          {loading ? (
+            <LoaderCircle size={18} className="send-spinner" />
+          ) : (
+            <Send size={18} />
+          )}
         </button>
-      </div>
+      </form>
 
       <p className="input-disclaimer">
         Twiggy Genie can make mistakes. Check your order before confirming.
