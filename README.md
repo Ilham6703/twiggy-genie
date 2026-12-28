@@ -5,7 +5,8 @@
 Twiggy Genie helps users discover restaurants, explore menus, manage a cart, and place and track orders through a conversational interface. It combines an LLM-driven agent for understanding requests and choosing tools with backend services that enforce user, dietary, budget, and order-confirmation rules.
 
 <p align="center">
-  <a href="https://twiggy-genie-lovat-phi.vercel.app/">Live application</a>
+  <a href="https://twiggy-genie-lovat-phi.vercel.app/">Live application</a> ·
+  <a href="https://github.com/Ilham6703/twiggy-genie">Source code</a>
 </p>
 
 > **Demo scope:** The application uses its own restaurant and dish dataset and stores order records in its database. It is a demonstration ordering workflow, not a connection to restaurant point-of-sale systems, payment processors, or live delivery fleets. Delivery estimates are calculated approximations.
