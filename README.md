@@ -6,7 +6,6 @@ Twiggy Genie helps users discover restaurants, explore menus, manage a cart, and
 
 <p align="center">
   <a href="https://twiggy-genie-lovat-phi.vercel.app/">Live application</a> ·
-  <a href="https://github.com/Ilham6703/twiggy-genie">Source code</a>
 </p>
 
 > **Demo scope:** The application uses its own restaurant and dish dataset and stores order records in its database. It is a demonstration ordering workflow, not a connection to restaurant point-of-sale systems, payment processors, or live delivery fleets. Delivery estimates are calculated approximations.
@@ -266,7 +265,3 @@ Ensure the production database URL, OpenAI key, and JWT secret are configured se
 - Delivery time is an estimate based on preparation time and geographic distance; it is not a live courier ETA.
 - The project does not integrate a payment gateway or a restaurant's live ordering/POS platform.
 - The assistant depends on the configured OpenAI API key and model availability.
-
-## License
-
-No license file is currently included in the repository. Contact the repository owner before reusing or redistributing the project.
